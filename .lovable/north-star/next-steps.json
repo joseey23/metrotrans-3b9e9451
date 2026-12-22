@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "run_id": "01a29f53-ddd1-7206-b00b-abfaa629715a",
+  "refreshed_at": "2026-12-22T19:59:01.570413289Z",
+  "nudged_at": "2026-12-22T19:48:20.857Z",
+  "period": "Dec 15 – Dec 22, 2026",
+  "window": {
+    "from": "2026-12-15",
+    "to": "2026-12-22",
+    "visits": 53
+  },
+  "reports": [],
+  "steps": [
+    {
+      "id": "require-patient-contact-on-booking",
+      "lane": "required",
+      "title": "Ask every ride request for a name and a phone number",
+      "status": "open",
+      "problem": "Patients can request a ride the team has no way to confirm",
+      "cause": "The \"Book a Ride\" form sends with name, phone and email all left empty, so the team can't call back to confirm the pickup.",
+      "kind": "change",
+      "source": "code",
+      "target": {
+        "metric": "Rides marked completed each week",
+        "window_days": 28
+      },
+      "cta": "Require name and phone",
+      "change": "Make name and phone must-fill on the ride form, so every request can be confirmed by phone.",
+      "message": "On the \"Book a Ride\" form (home page and the booking pop-up), a request can be sent with name, phone and email all empty, so we can't confirm the ride. Make name and phone required, check the phone looks like a real number, and show a clear message when one is missing. Keep email optional. This is step require-patient-contact-on-booking in .lovable/north-star/next-steps.json.",
+      "context": "Found in the code: the ride form's checks leave name, phone and email optional, and the saved request accepts them empty, so a request can arrive with no contact at all. The same form is used in the home page hero and in the \"Book a Ride\" pop-up on every page. Visits Dec 15–22, 2026: 53 (0 looked automated), 41 of them opened the home page where the form sits. Update the server-side insert rule too so empty contact details are refused there as well."
+    },
+    {
+      "id": "email-owner-new-ride-requests",
+      "lane": "polish",
+      "title": "Email the team each new ride request and message",
+      "status": "open",
+      "problem": "The team can't see a new ride request until they open the admin page",
+      "cause": "A sent ride request or contact message only lands in the admin area, and contact messages are shown nowhere, so pickups can be missed.",
+      "kind": "feature",
+      "source": "code",
+      "cta": "Email me each new request",
+      "change": "Send the team an email with the pickup, drop-off, date, time and contact, so they can confirm fast.",
+      "message": "When a patient sends a ride request or a contact message, nothing tells us: requests only show on the admin page and contact messages are not shown anywhere. Send our team an email for each new ride request (pickup, drop-off, date, time, name, phone, notes) and each contact message. Ask me which email address should receive them. This is step email-owner-new-ride-requests in .lovable/north-star/next-steps.json.",
+      "context": "Found in the code: ride requests and contact messages are saved, but no email goes out and the admin area has only a dashboard and a bookings list, no view of contact messages. Use the app's email setup (Lovable emails or a connected email provider) and send from the server when a request is saved. Visits Dec 15–22, 2026: 53 (0 looked automated)."
+    },
+    {
+      "id": "fix-conflicting-hours",
+      "lane": "polish",
+      "title": "Make the opening hours say the same thing everywhere",
+      "status": "open",
+      "problem": "Patients can't tell when the team answers calls or takes rides",
+      "cause": "The contact section says \"24/7 Dispatch Available\" but also lists \"Mon - Fri: 6AM - 10PM\" and \"Weekends: 7AM - 8PM\", so patients can't tell when to book.",
+      "kind": "change",
+      "source": "code",
+      "cta": "Fix the opening hours",
+      "change": "Use one set of hours across the contact section and other pages, so patients know when to call.",
+      "message": "The contact section says \"24/7 Dispatch Available\" and \"Our team is here to help 24/7\" but also lists \"Mon - Fri: 6AM - 10PM\" and \"Weekends: 7AM - 8PM\". Ask me what our real hours are, then make every page show the same hours. This is step fix-conflicting-hours in .lovable/north-star/next-steps.json.",
+      "context": "Found in the code: the home page contact section holds both the 24/7 claims and the weekday/weekend hours. Check the footer and other pages for the same text. Visits Dec 15–22, 2026: 53 (0 looked automated); 41 opened the home page."
+    },
+    {
+      "id": "pickup-reminder-for-patients",
+      "lane": "polish",
+      "title": "Send patients a reminder before their pickup",
+      "status": "open",
+      "problem": "Patients get nothing that reminds them of their pickup time",
+      "cause": "After sending a request the patient only sees a short on-screen note, so nothing reminds them when to be ready.",
+      "kind": "feature",
+      "source": "code",
+      "cta": "Remind patients of pickup",
+      "change": "Message patients the day before with pickup time and place once confirmed, so they are ready.",
+      "message": "After a patient books, they only see a short on-screen note. When our team marks a ride confirmed, send the patient a confirmation and a reminder the day before with pickup time, pickup place and our phone number, by email when they gave one. Ask me what the message should say. This is step pickup-reminder-for-patients in .lovable/north-star/next-steps.json.",
+      "context": "Found in the code: the form shows only a toast after sending; no confirmation or reminder goes to the patient. The team already marks rides confirmed in the admin bookings list. Use the app's email setup and a scheduled job for the day-before reminder. Visits Dec 15–22, 2026: 53 (0 looked automated)."
+    },
+    {
+      "id": "run-security-scan",
+      "lane": "launch",
+      "title": "Run a deep security scan of the site",
+      "status": "open",
+      "problem": "Nobody has checked whether visitors can see each other's ride details",
+      "cause": "The site keeps patients' names, phones and trip details and has no recent deep security scan.",
+      "kind": "change",
+      "source": "security-scan",
+      "cta": "Run a security scan",
+      "change": "Scan the live site and its admin sign-in, so patient details stay private.",
+      "message": "Run a deep security scan of the app and fix anything that lets people see or change patients' ride requests. This is step run-security-scan in .lovable/north-star/next-steps.json.",
+      "context": "Project fact: no deep security scan has ever run. The site stores patients' ride requests with contact and health-related notes, and its admin sign-in page lets anyone create an account."
+    }
+  ]
+}
